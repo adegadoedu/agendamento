@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página de teste · Agendamento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Figtree,system-ui,'Segoe UI',sans-serif;background:#e6eeec;color:#1b2b2b}
+header{background:linear-gradient(120deg,#0c4a4e,#1f6f78);color:#fff;padding:44px 20px 84px}
+.w{max-width:680px;margin:auto}h1{font:400 32px/1.2 Georgia,serif;margin:0 0 4px}header p{margin:12px 0 0;max-width:58ch;white-space:pre-line}
+main{padding:0 16px 40px}.cx{background:#fff;border-radius:22px;padding:24px;margin:-52px auto 0;box-shadow:0 18px 50px -20px rgba(0,0,0,.35)}
+h2{font-size:18px;margin:0 0 10px}.dias{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}
+button{font:inherit;cursor:pointer;color:inherit}.dias button{flex:none;border:1px solid #ccd6d5;background:#fff;border-radius:14px;padding:9px 14px;text-align:center;font-size:14px}
+.dias b{display:block;font-size:19px}[aria-pressed=true]{background:#1f6f78!important;color:#fff!important;border-color:#1f6f78!important}
+.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-bottom:22px}.hs button{border:1px solid #ccd6d5;background:#fff;border-radius:12px;padding:11px;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}input,select{display:block;width:100%;font:inherit;padding:12px;border:1px solid #b9c6c5;border-radius:12px;margin-top:5px;background:#fff;color:inherit}
+.env{width:100%;border:0;border-radius:14px;padding:15px;font-weight:700;color:#fff;background:#0c4a4e}
+:focus-visible{outline:3px solid #e8895a;outline-offset:2px}.n{font-size:14px;color:#556;margin:14px 0 0}#erro{color:#a32a1c;font-weight:600;min-height:1.5em}
+</style></head><body>
+<header><div class="w"><h1>Página de teste</h1><div>Psicologia · CRP 00/000000</div><p>Esta é uma página de demonstração do Sintropica. Os horários e o número de WhatsApp são fictícios.</p></div></header>
+<main><form class="cx w" id="f"><h2>Escolha um horário</h2><div class="dias" id="dias"></div><div class="hs" id="hs"></div>
+<label>Seu nome completo<input name="nome" required maxlength="80" autocomplete="name"></label>
+<label>Seu WhatsApp com DDD<input name="fone" required inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+<label>Modalidade<select name="mod"><option value="presencial">Presencial</option><option value="online">Online</option></select></label>
+<div id="erro" role="alert"></div><button class="env">Pedir este horário pelo WhatsApp</button>
+<p class="n">O horário fica reservado depois que o profissional confirmar a mensagem. Se você está em crise ou pensando em se machucar, não espere pela consulta: ligue para o CVV no 188 ou para o SAMU no 192.</p></form></main>
+<script>
+(function(){var D={"fone":"5511900000000","livres":{"2026-12-22":["17:00"],"2026-12-23":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2026-12-24":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2026-12-28":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2026-12-29":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2026-12-30":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2026-12-31":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-04":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-05":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-06":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-07":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-08":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-11":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-12":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-13":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-14":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"],"2027-01-15":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"]}},dia="",hora="",$=function(i){return document.getElementById(i)};
+var S=["dom","seg","ter","qua","qui","sex","sáb"],agora=new Date();
+function data(d){var p=d.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function pode(d,h){var x=data(d),q=h.split(":");x.setHours(+q[0],+q[1]);return x>agora}
+var ds=Object.keys(D.livres).filter(function(d){return D.livres[d].some(function(h){return pode(d,h)})}).sort();
+function des(){$("dias").innerHTML="";ds.forEach(function(d){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",d===dia);
+b.innerHTML=S[data(d).getDay()]+"<b>"+d.slice(8)+"/"+d.slice(5,7)+"</b>";b.onclick=function(){dia=d;hora="";des()};$("dias").appendChild(b)});
+$("hs").innerHTML="";if(!ds.length){$("hs").textContent="Sem horários livres no momento. Fale pelo WhatsApp.";return}
+D.livres[dia].filter(function(h){return pode(dia,h)}).forEach(function(h){var b=document.createElement("button");b.type="button";b.textContent=h;b.setAttribute("aria-pressed",h===hora);b.onclick=function(){hora=h;des()};$("hs").appendChild(b)})}
+dia=ds[0]||"";des();
+$("f").onsubmit=function(e){e.preventDefault();var f=e.target,t=f.fone.value.replace(/\D/g,"");
+if(!hora&&ds.length){$("erro").textContent="Escolha um horário.";return}if(t.length<10){$("erro").textContent="Confira o número do WhatsApp com DDD.";return}$("erro").textContent="";
+var m="Olá! Gostaria de agendar um horário.\n\nNome: "+f.nome.value.trim()+"\nTelefone: "+t+(hora?"\nHorário: "+dia.split("-").reverse().join("/")+" às "+hora:"")+"\nModalidade: "+(f.mod.value==="online"?"Online":"Presencial");
+window.open("https://wa.me/"+D.fone+"?text="+encodeURIComponent(m),"_blank","noopener")}})();
+</script></body></html>
